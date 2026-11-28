@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Dataset (never commit or zip)
+data/
+
+# Airflow & Python runtime files
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / Editor junk
+.DS_Store
+.vscode/
