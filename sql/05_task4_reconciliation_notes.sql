@@ -1,0 +1,11 @@
+-- Task 4 date-level fact reconciliation helper.
+-- The DAG performs these DELETE statements with a parameterized business date.
+-- This file is retained as a human-readable record of the correction strategy.
+-- The DAG then executes the existing full-history Task 3 fact SQL.
+--
+-- For the selected business date, deleting before reloading ensures:
+-- 1. Removed POS/order/inventory rows do not remain in the warehouse.
+-- 2. Fulfillment timestamps removed from corrected event files are cleared.
+-- 3. The existing INSERT ... ON CONFLICT logic safely restores current rows.
+--
+-- Do not execute this file directly; the Airflow DAG uses parameterized SQL.
